@@ -1,0 +1,30 @@
+body{
+    background-color: greenyellow;
+}
+.title{
+    color: blueviolet;
+    font-size: 30px;
+    font-style: static;
+    transition: 0.3s;
+}
+
+img {
+    &:hover {
+        border-color: red
+    }
+    border: 10px solid white;
+    padding: 4px;
+    width: 300px;
+}
+
+.row {
+    display: flex;
+}
+
+.company{
+     .col{
+        border: 1px solid rgb(0, 0, 0);
+        padding: 20px;
+
+     }
+}

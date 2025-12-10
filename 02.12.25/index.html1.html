@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background: #ddd;
+    }
+    table { border-collapse: collapse; box-shadow: 0 0 18px rgba(0,0,0,0.45); }
+    td, th {
+        width: 90px; height: 90px; text-align: center; vertical-align: middle;
+        font-size: 55px; font-weight: bold; user-select: none;
+    }
+    .white { background-color: #f0d9b5; }
+    .black { background-color: #b58863; }
+    .label { background: #eee; font-size: 30px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<table id="chessboard">
+    <tr>
+        <th class="label"></th>
+        <th class="label">A</th><th class="label">B</th><th class="label">C</th><th class="label">D</th>
+        <th class="label">E</th><th class="label">F</th><th class="label">G</th><th class="label">H</th>
+    </tr>
+
+    <tr>
+        <th class="label">8</th>
+        <td class="black" draggable="true">♜</td><td class="white" draggable="true">♞</td><td class="black" draggable="true">♝</td><td class="white" draggable="true">♛</td>
+        <td class="black" draggable="true">♚</td><td class="white" draggable="true">♝</td><td class="black" draggable="true">♞</td><td class="white" draggable="true">♜</td>
+    </tr>
+    <tr>
+        <th class="label">7</th>
+        <td class="white" draggable="true">♟</td><td class="black" draggable="true">♟</td><td class="white" draggable="true">♟</td><td class="black" draggable="true">♟</td>
+        <td class="white" draggable="true">♟</td><td class="black" draggable="true">♟</td><td class="white" draggable="true">♟</td><td class="black" draggable="true">♟</td>
+    </tr>
+    <tr>
+        <th class="label">6</th>
+        <td class="black"></td><td class="white"></td><td class="black"></td><td class="white"></td>
+        <td class="black"></td><td class="white"></td><td class="black"></td><td class="white"></td>
+    </tr>
+    <tr>
+        <th class="label">5</th>
+        <td class="white"></td><td class="black"></td><td class="white"></td><td class="black"></td>
+        <td class="white"></td><td class="black"></td><td class="white"></td><td class="black"></td>
+    </tr>
+    <tr>
+        <th class="label">4</th>
+        <td class="black"></td><td class="white"></td><td class="black"></td><td class="white"></td>
+        <td class="black"></td><td class="white"></td><td class="black"></td><td class="white"></td>
+    </tr>
+    <tr>
+        <th class="label">3</th>
+        <td class="white"></td><td class="black"></td><td class="white"></td><td class="black"></td>
+        <td class="white"></td><td class="black"></td><td class="white"></td><td class="black"></td>
+    </tr>
+    <tr>
+        <th class="label">2</th>
+        <td class="black" draggable="true">♙</td><td class="white" draggable="true">♙</td><td class="black" draggable="true">♙</td><td class="white" draggable="true">♙</td>
+        <td class="black" draggable="true">♙</td><td class="white" draggable="true">♙</td><td class="black" draggable="true">♙</td><td class="white" draggable="true">♙</td>
+    </tr>
+    <tr>
+        <th class="label">1</th>
+        <td class="white" draggable="true">♖</td><td class="black" draggable="true">♘</td><td class="white" draggable="true">♗</td><td class="black" draggable="true">♕</td>
+        <td class="white" draggable="true">♔</td><td class="black" draggable="true">♗</td><td class="white" draggable="true">♘</td><td class="black" draggable="true">♖</td>
+    </tr>
+</table>
+
+<script>
+let dragged;
+
+document.addEventListener("dragstart", function(event) {
+    dragged = event.target;
+});
+
+document.addEventListener("dragover", function(event) {
+    event.preventDefault();
+});
+
+document.addEventListener("drop", function(event) {
+    event.preventDefault();
+    if(event.target.tagName === "TD" && dragged !== event.target){
+        let targetCell = event.target;
+        let temp = targetCell.innerHTML;
+        targetCell.innerHTML = dragged.innerHTML;
+        dragged.innerHTML = temp;
+    }
+});
+</script>
+
+</body>
+</html>.'''''''''''''' 
